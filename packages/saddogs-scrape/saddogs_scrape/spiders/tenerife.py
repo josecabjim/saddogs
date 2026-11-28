@@ -26,10 +26,12 @@ class TenerifeTierraBlanca(RegexSpider):
     rescue_name = "CPA Tierra Blanca"
     island = "Tenerife"
 
-    start_urls = ["https://cpatierrablanca.es/es/adopcion/perros-en-adopcion.html"]  # noqa: RUF012 - Scrapy spider class attribute, read by the framework, never mutated per-instance
+    start_urls = ["https://cpatierrablanca.com/perros-en-adopcion/"]  # noqa: RUF012 - Scrapy spider class attribute, read by the framework, never mutated per-instance
 
-    text_selector = "span.fc_item_total_data"
-    regex_pattern = r"de\s+(\d+)"
+    # Site moved from cpatierrablanca.es (Joomla) to cpatierrablanca.com (WordPress) in
+    # Nov 2026; the listing now states the total as "<N> animales esperando familia".
+    text_selector = "p.gestb-cat__total::text"
+    regex_pattern = r"(\d+)\s+animales"
 
 
 class TenerifeRefugioInternacional(CountSpider):
