@@ -42,8 +42,12 @@ class TenerifeRefugioInternacional(CountSpider):
 
     start_urls = ["https://refugiodeanimales.org/adopta/"]  # noqa: RUF012 - Scrapy spider class attribute, read by the framework, never mutated per-instance
 
-    selector = 'img[width="1080"][height="675"]'
-    pagination_selector = "a.next.page-numbers::attr(href)"
+    # Divi blog-module grid: one <article> per animal. (Was an image-size
+    # selector, which broke silently when the site changed thumbnails from
+    # 1080x675 to 400x250 in Dec 2026.)
+    selector = ".et_pb_blog_posts article.et_pb_post"
+    # Divi's "older entries" link, present only when the listing paginates.
+    pagination_selector = "div.pagination div.alignleft a::attr(href)"
 
 
 # Retired 2026-10-03: the site's own listing page now shows zero animals
